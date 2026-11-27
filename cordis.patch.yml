@@ -1,0 +1,41 @@
+# dsh-weixin-bot bundle patch
+#
+# 微信 <-> DeepSeek Harness 常驻桥。安装后 dsh 启动时自动加载。
+#
+# 前置条件：已登录一个微信机器人账号（默认落在 ~/.weixin-mcp/accounts/*.json）。
+#   npx weixin-mcp login
+#
+# 叠加顺序：dsh-base -> bundle patch -> profile cordis.patch.yml -> --patch
+# 想覆盖本文件的任何一项，只在自己的 profile cordis.patch.yml 里重写同名字段即可。
+- insert:
+    - id: weixin-bot
+      name: 'dsh-weixin-bot'
+      config:
+        # 不填则自动从本包依赖里解析 weixin-mcp/dist/api.js
+        # 特殊情况下（比如 weixin-mcp 装在别处）再手写绝对路径
+        # apiPath: '/abs/path/to/weixin-mcp/dist/api.js'
+
+        # 不填则用 ~/dsh-weixin-workspace，并在首次启动时自动创建
+        # cwd: '/abs/path/to/workspace'
+
+        # DSH 侧边栏里显示的工作区标题
+        workspaceTitle: '微信机器人'
+
+        # 单条消息切分上限（微信侧建议 <= 1800）
+        textChunkLimit: 1800
+
+        # 轮询出错后的重试间隔（毫秒）
+        retryDelayMs: 3000
+
+        # 打印原始入站报文，排查用
+        debug: false
+
+        # 留空 = 跟随宿主默认模型；填了则强制用这个 provider/model
+        provider: ''
+        model: ''
+
+        # 白名单：只响应这些 wxid，留空 = 所有人都能聊
+        allowFrom: []
+
+        # 单张图片/文件的体积上限（字节），默认 50 MB
+        mediaMaxBytes: 52428800
