@@ -21,6 +21,11 @@
         # DSH 侧边栏里显示的工作区标题
         workspaceTitle: '微信机器人'
 
+        # state.json / cursor.json / bot.log 的存放目录
+        # 不填则用 ~/.dsh-weixin-bot（Windows 上就是 C:\Users\<你>\.dsh-weixin-bot）
+        # 想把这几个文件放到别的盘就填绝对路径
+        # stateDir: '/abs/path/to/.dsh-weixin-bot'
+
         # 单条消息切分上限（微信侧建议 <= 1800）
         textChunkLimit: 1800
 

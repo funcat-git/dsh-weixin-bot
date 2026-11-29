@@ -1,6 +1,6 @@
 {
   "name": "dsh-weixin-bot",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "把微信变成 DeepSeek Harness 的遥控器。微信发一句话，DSH 里跑一轮 agent，回复原样推回微信。",
   "type": "module",
   "main": "./lib/index.js",

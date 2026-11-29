@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.1
+
+修一个部署后才会暴露的问题：状态文件默认落在用户 home，换盘部署时会被写到意想不到的位置。
+
+### 新增
+
+- **`stateDir` 配置项**：`state.json` / `cursor.json` / `bot.log` 的存放目录，可填绝对路径。优先级：`stateDir` → 环境变量 `DSH_WEIXIN_BOT_HOME` → `~/.dsh-weixin-bot`。
+  - 0.2.0 里 `HOME` 是模块级 `const`，在读到配置之前就固化了，改环境变量也无效。现在改成 `let` + `setHome(dir)`，在 `apply()` 开头按配置重定向。
+  - 典型场景：DSH 装在 D 盘、想把机器人状态也放 D 盘，避免 `C:\Users\<你>\.dsh-weixin-bot` 里堆日志。
+
+### 修复
+
+- `cordis.patch.yml` 模板补上 `stateDir` 的注释说明。
+
 ## 0.2.0
 
 首个对外发布版。在原自用版基础上做了可移植化和功能补全。

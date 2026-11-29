@@ -307,7 +307,7 @@ dsh --profile <你的profile名>
 启动日志里找这几行：
 
 ```
-[weixin-bot] account=abc123def456-im-bot self=abc123def456@im.bot peer=o9cq8014...@im.wechat cwd=/home/me/dsh-weixin-workspace
+[weixin-bot] account=abc123def456-im-bot self=abc123def456@im.bot peer=oXxXxXxXxXxXxXx...@im.wechat cwd=/home/me/dsh-weixin-workspace
 [weixin-bot] poll loop start cursor=empty
 [weixin-bot] route=<provider>/<model>
 [weixin-bot] prewarm session ready session-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
